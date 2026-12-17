@@ -1,0 +1,30 @@
+# .NET
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+
+# React / Node
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+npm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Database backups
+*.bak
+*.mdf
+*.ldf
+
+# Logs
+*.log
+
+# Student photos
+backend/StudentManagementAPI/wwwroot/student-photos/
