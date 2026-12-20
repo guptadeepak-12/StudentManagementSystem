@@ -2,9 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import Papa from "papaparse";
 import Login from "./Login";
 
-const API_URL = "http://localhost:56474/api/Students";
-const IMAGE_URL = "http://localhost:56474";
-
+const API_URL = "https://studentmanagementsystem-v5m8.onrender.com/api/Students";
+const IMAGE_URL = "https://studentmanagementsystem-v5m8.onrender.com";
 function getAuthHeaders(extraHeaders = {}) {
   const token =
     localStorage.getItem("sms_admin_token") ||
