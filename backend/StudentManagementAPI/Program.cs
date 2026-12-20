@@ -14,10 +14,13 @@ builder.Services.AddSwaggerGen();
 
 // DATABASE CONNECTION
 builder.Services.AddDbContext<StudentDbContext>(options =>
-    options.UseSqlServer(
+    options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")
     ));
-
+builder.Services.AddDbContext<PostgreSqlDbContext>(options =>
+    options.UseNpgsql(
+        builder.Configuration.GetConnectionString("DefaultConnection")
+    ));
 // JWT AUTHENTICATION
 var jwtKey = builder.Configuration["Jwt:Key"]
     ?? throw new InvalidOperationException("JWT Key is missing.");
@@ -78,6 +81,8 @@ app.MapControllers();
 // CREATE INITIAL ADMIN ACCOUNT
 using (var scope = app.Services.CreateScope())
 {
+    var migrationDb = scope.ServiceProvider.GetRequiredService<PostgreSqlDbContext>();
+    migrationDb.Database.Migrate();
     var db = scope.ServiceProvider
         .GetRequiredService<StudentDbContext>();
 
