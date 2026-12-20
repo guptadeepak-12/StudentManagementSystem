@@ -1,7 +1,6 @@
 import { useState } from "react";
 
-const LOGIN_API = "http://localhost:56474/api/Auth/login";
-
+const LOGIN_API = "https://studentmanagementsystem-v5m8.onrender.com/api/Auth/login";
 export default function Login({ onLogin }) {
   const [username, setUsername] = useState("");
   const [enteredPassword, setEnteredPassword] = useState("");
