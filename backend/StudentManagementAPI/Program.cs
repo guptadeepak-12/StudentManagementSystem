@@ -59,7 +59,8 @@ builder.Services.AddCors(options =>
     options.AddPolicy("ReactApp", policy =>
         policy.WithOrigins(
             "http://localhost:5173",
-            "http://localhost:5174"
+            "http://localhost:5174",
+            "https://student-management-system-a59z.vercel.app"
         )
         .AllowAnyHeader()
         .AllowAnyMethod());
